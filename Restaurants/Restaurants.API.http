@@ -31,3 +31,15 @@ Content-Type: application/json
 }
 
 ###
+
+POST {{Restaurants.API_HostAddress}}/api/restaurants/3/dishes
+Content-Type: application/json
+
+{
+       "Name": "Pasta",
+       "Description": "Delicious homemade pasta.",
+       "Price": 12.99,
+       "KiloCalories": 450
+}
+
+###
