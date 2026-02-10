@@ -1,18 +1,22 @@
 ﻿@Restaurants.API_HostAddress = https://localhost:7259
-
-GET {{Restaurants.API_HostAddress}}/api/restaurants/2
+@token = CfDJ8DvxARZXcnBHsXFEixBI0KeDzeTMD2as08QGyeOWQYbdVY3dvT0Qg56VBEZgY3iFhpixRvI0fmLJUOUFt_LzehYUdlV7U2PFzIQxQA1435Cm3dkzRfBiSKjucJPTUhslOMHd19Sg0vkbsT0BoKIH6c6m2VL30V_KQMw3wxOYCAra26kJGadvoOwA1Ge7zrhsAIHveeIdQxSIZY0vfTAGc1TdRMgylW_K-nTZn4SoCay6KozWr-49zKGgG_t5jlm9oeTtBexYReMKUcGSmfZVJZOI_8WXgbdoCdf6fa2WwlaK5EF4yf__fLKS4aUF9xZ_f438wgdsmYGlEV89NLKA3HlmAtb20WJfQwyuG6zwC7l-ZPZukOUlogX2lqrfIbKgsfzzctoBaRu8N0s4HrsJpOda5PHtSYdOt0i9svPQkUOuCBn2q9E6wGtQs1i2H8ltAcKFi2My4lLYXlJRhPiVRv5QgD6JxVVCSjDieSLAT69pTaRVhHLKNLRH0ZKRM-f62EQMRJ1G32ZJ-ms9SALFkAGyO1QZoVi5KAM6gHk9zte96yNDr4jMow7oGeCyEB3HD6sf2Nb15KJl7OxMu_TwYmg2gjZmQ3zQXS3CrsRGavHTQlUku7ZhC54lAThiY2L-eCoE6FSucxR6qnJYceEX1M8NEvGgCCOwjDEfLlR69nDgJywngl8qUUgfDMNOYVhORB-0r0zpZFmndqGAfdVjSS11LaGPMyhvdKCUXB77I-p5ry2DWUtOojo6qU3VtDqdPkjKJAj18ee35f5Nti4OoUYjljjpgDoBmq4933VFl2zH
+GET {{Restaurants.API_HostAddress}}/api/restaurants/3
 
 ###
 
-GET {{Restaurants.API_HostAddress}}/api/restaurants/{id}
+GET {{Restaurants.API_HostAddress}}/api/restaurants
+Authorization: Bearer {{token}}
+
 
 ###
 
 POST {{Restaurants.API_HostAddress}}/api/restaurants
 Content-Type: application/json
-
+Authorization: Bearer {{token}}
 {
-
+    "Name": "TEST",
+    "Category": "Italian",
+    "Description": "This is a test restaurant."
 }
 
 ###
@@ -43,3 +47,46 @@ Content-Type: application/json
 }
 
 ###
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants/7/dishes
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants/3/dishes/3
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/identity/login
+Content-Type: application/json
+{
+    "email": "owner@test.com",
+    "password": "P@ssw0rd"
+
+}
+
+###
+POST {{Restaurants.API_HostAddress}}/api/identity/register
+Content-Type: application/json
+{
+    "email": "owner@test.com",
+    "password": "P@ssw0rd"
+
+}
+
+###
+PATCH {{Restaurants.API_HostAddress}}/api/identity/user
+Content-Type: application/json
+Authorization: Bearer {{token}}
+{
+    "nationality": "Ukrainian",
+    "dateOfBirth": "1999-10-10"
+}
+
+###
+post {{Restaurants.API_HostAddress}}/api/identity/assignUserRole
+Content-Type: application/json
+Authorization: Bearer {{token}}
+{
+    "UserEmail": "test@test.com",
+    "RoleName": "User"
+}
