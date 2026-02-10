@@ -217,7 +217,6 @@ namespace Restaurants.Infrastucture.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("OwnerId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
@@ -362,9 +361,7 @@ namespace Restaurants.Infrastucture.Migrations
                 {
                     b.HasOne("Restaurants.Domain.Entities.User", "Owner")
                         .WithMany("OwnedRestaurants")
-                        .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("OwnerId");
 
                     b.OwnsOne("Restaurants.Domain.Entities.Address", "Address", b1 =>
                         {
