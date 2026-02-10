@@ -12,7 +12,7 @@ public class CreateRestaurantCommandValidatorTests
         //arrange
 
         var command = new CreateRestaurantCommand
-        { 
+        {
             Name = "Test Restaurant",
             Description = "A test restaurant",
             Category = "Test Category",
