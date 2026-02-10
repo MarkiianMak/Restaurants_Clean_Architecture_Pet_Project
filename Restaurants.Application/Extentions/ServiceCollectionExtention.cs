@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Restaurants.Application.Restaurants;
 using Restaurants.Application.Restaurants.Commands.CreateRestaurants;
 using Restaurants.Application.Restaurants.Dtos;
+using Restaurants.Application.Users;
 using Restaurants.Domain.Repositories;
 using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
 using System;
@@ -25,6 +26,10 @@ public static class ServiceCollectionExtentions
 
         services.AddValidatorsFromAssemblyContaining<CreateRestaurantCommandValidator>();
         services.AddFluentValidationAutoValidation();
+
+        services.AddScoped<IUserContext, UserContext>();
+
+        services.AddHttpContextAccessor();
 
     }   
 }

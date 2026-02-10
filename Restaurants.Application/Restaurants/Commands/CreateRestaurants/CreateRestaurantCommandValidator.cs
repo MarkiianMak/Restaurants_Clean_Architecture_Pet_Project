@@ -1,10 +1,4 @@
 ﻿using FluentValidation;
-using Restaurants.Application.Restaurants.Dtos;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Restaurants.Application.Restaurants.Commands.CreateRestaurants;
 
@@ -13,7 +7,7 @@ public class CreateRestaurantCommandValidator : AbstractValidator<CreateRestaura
     public CreateRestaurantCommandValidator()
     {
         RuleFor(dto => dto.Name)
-            .Length(3,100);
+            .Length(3, 100);
 
         RuleFor(dto => dto.Description)
             .NotEmpty().WithMessage("Description is required.");
